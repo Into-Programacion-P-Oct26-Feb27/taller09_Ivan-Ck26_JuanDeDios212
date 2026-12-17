@@ -5,56 +5,40 @@
  */
 package paquete02;
 
-/**
- *
- * @author reroes
- */
+import java.util.Scanner;
+
 public class Ejercicio01 {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        /*
-        String[] rangos =       {"1-5", "6-10", "11-15", "16-20"};
-        int[] valoresRangos =   {10,      20,     3,        1}    
-        */
-        int[] respuestas = {1, 10, 11, 12, 12, 13, 16, 17, 18, 8, 9, 10, 19, 20};
-        String[] rangos = {"1-5", "6-10", "11-15", "16-20"};
-        int[] valoresRangos = new int[4]; // {0, 0, 0, 0}
-        int respuesta;
-        
-        for (int i = 0; i < respuestas.length; i++) { 
-            respuesta = respuestas[i]; 
-                    
-            if ((respuesta >= 1) || (respuesta <=5)){
-                valoresRangos[0] = valoresRangos[0] + 1;
-                
-            }else{
-                    
-                if ((respuesta >= 6) || (respuesta <=10)){
-                    valoresRangos[1] = valoresRangos[1] + 1;
-                }else{
-                            
-                    if ((respuesta >= 11) || (respuesta <=15)){
-                        valoresRangos[2] = valoresRangos[2] + 1; //3+1 
-                    }else{
-                        if ((respuesta >= 16) || (respuesta <=20)){
-                            valoresRangos[3] = valoresRangos[3] + 1;//1+1
-                        }
-                    
-                    }
+        Scanner entrada = new Scanner(System.in);
+
+        int cantidad;
+        int rango1 = 0;       // 1 a 5
+        int rango2 = 0;       // 6 a 10
+        int fueraDeRango = 0; // cualquier otro valor
+
+        System.out.print("¿Cuantas respuestas va a ingresar?: ");
+        cantidad = entrada.nextInt();
+
+        int[] respuestas = new int[cantidad];
+
+        for (int i = 0; i < cantidad; i++) {
+            System.out.print("Ingrese respuesta " + (i + 1) + " (1 a 10): ");
+            respuestas[i] = entrada.nextInt();
+
+            if (respuestas[i] >= 1 && respuestas[i] <= 5) {
+                rango1 = rango1 + 1;
+            } else {
+                if (respuestas[i] >= 6 && respuestas[i] <= 10) {
+                    rango2 = rango2 + 1;
+                } else {
+                    fueraDeRango = fueraDeRango + 1;
                 }
-                
             }
         }
-        
-        
-        for (int i = 0; i < rangos.length; i++) {
-            System.out.printf("Rango %s - valor %d\n", rangos[i],
-                    valoresRangos[i]);
-        }
-        
+
+        System.out.println("\nRango 1 - 5: " + rango1);
+        System.out.println("Rango 6 - 10: " + rango2);
+        System.out.println("fuera-de-rango: " + fueraDeRango);
     }
-    
 }

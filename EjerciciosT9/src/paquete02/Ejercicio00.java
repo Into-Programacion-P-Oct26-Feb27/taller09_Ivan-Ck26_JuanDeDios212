@@ -1,57 +1,49 @@
 package paquete02;
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+import java.util.Scanner;
+
 /**
  *
- * @author reroes
+ * @author SALASC
  */
 public class Ejercicio00 {
 
+    /**
+     * @param args the command line arguments
+     */
     public static void main(String[] args) {
-        // Declarar y generar arreglos en Java
+        Scanner entrada = new Scanner(System.in);
 
-        // Se declara un arreglo de tipo double, llamado promedios
-        double[] promediosMateria1 = {8.1, 9, 9.5, 10, 9.9};
-        double[] promediosMateria2 = {7.9, 9.2, 9.7, 9.8, 9.7};
-        String[] estudiantes = {"Luis", "Ana", "Mónica", "José", "Juan"};
-        double[] promediosFinales = new double[5];
+        System.out.print("¿Cuantnos elemtos desea ingresar?: ");
+        int n = entrada.nextInt();
+        entrada.nextLine();
 
-        double sumaNotas; // = promediosMateria1[2] + promediosMateria2[2];
-        double promedio; // = sumaNotas / 2;
-        // promediosFinales[2] = promedio;
+        if (n <= 0) {
+            System.out.println("Debe ingresar un tamaño mayor a cero");
+            return;
+        }
+        String[] elementos = new String[n];
 
-        String mensajeFinal = ""; // variable que acumula un reporte final
-        // Se hace uso del ciclo repetitivo for para recorrer los arreglos
-        // y presentar los valore de las posiciones
-
-        for (int i = 0; i < promediosFinales.length; i++) {
-            // se suma el valor de la posición i del arreglo 
-            // promediosMateria1 y promediosMateria2
-            sumaNotas = promediosMateria1[i] + promediosMateria2[i];
-            // se obtiene el promedio de la suma de las notas
-            promedio = sumaNotas / 2;
-            // se asigna a la posición i del arreglo promediosFinales
-            promediosFinales[i] = promedio;
+        for (int i = 0; i < elementos.length; i++) {
+            System.out.println("Ingrese el elemento [" + i + "]: ");
+            elementos[i] = entrada.nextLine().trim();
         }
 
-        for (int i = 0; i < promediosMateria1.length; i++) {
+        System.out.print("\nIngrese un texto a buscar en el arreglo: ");
+        String buscado = entrada.nextLine().trim();
 
-            mensajeFinal = String.format("%sEstudiante:%s - promedio final: "
-                    + "%.4f\n",
-                    mensajeFinal,
-                    estudiantes[i],
-                    promediosFinales[i]);
+        int coincidencias = 0;
+        System.out.println("\n-- Conenido del arreglo ---");
+        for (int i = 0; i < elementos.length; i++) {
+            System.out.println("Indice" + i + ": " + elementos[i]);
+            if (elementos[i].equalsIgnoreCase(buscado)) {
+                coincidencias++;
+            }
         }
 
-        System.out.printf("%s\n", mensajeFinal);
-        /*
-        
-        Estudiante:Luis, materia 1: 8.10, materia 2: 7.9. Promedio final: 8,0000
-        */
+        System.out.println("\nCoincidencias encontradas para \"" + buscado + "\": " + coincidencias);
+        entrada.close();
+
     }
-
 }
+        // TODO code application logic here
