@@ -18,7 +18,6 @@ public class Ejercicio {
         entrada.useLocale(Locale.US);
 
         int elementos;
-        
 
         System.out.println("Ingrese el número de marcas que desea ingresar:");
         elementos = entrada.nextInt();
@@ -37,13 +36,12 @@ public class Ejercicio {
                         || inicialDos.toUpperCase().equals("C")
                         || inicialDos.toUpperCase().equals("T")) {
                     System.out.println("Marca no válida");
-                
-                
-                }else{
-                    valido = valido+1;
+
+                } else {
+                    valido = valido + 1;
                 }
             }
-            
+
         }
     }
 }
